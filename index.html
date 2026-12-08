@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101310">
+  <meta name="description" content="JDR FIELD ATLAS — 一个由代码、空间与叙事构成的个人数字世界。">
+  <meta property="og:title" content="JDR — FIELD ATLAS">
+  <meta property="og:description" content="把想法，变成可以抵达的地方。">
+  <meta property="og:type" content="website">
+  <title>JDR — FIELD ATLAS</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23101310'/%3E%3Cpath d='M17 17h17c10 0 16 5 16 14 0 7-4 12-11 14l12 7H37L22 42v10h-5V17zm5 5v15h12c7 0 11-3 11-8s-4-7-11-7H22z' fill='%23d6a17b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <div class="world-layer" aria-hidden="true">
+    <div class="terrain-fallback"></div>
+    <canvas id="world-canvas"></canvas>
+    <div class="world-vignette"></div>
+    <div class="world-grain"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="JDR 首页">
+      <span class="brand-mark">J</span>
+      <span class="brand-word">JDR <small>FIELD ATLAS</small></span>
+    </a>
+
+    <div class="header-status"><span class="live-dot"></span><span>LIVE / PROCEDURAL WORLD</span></div>
+
+    <nav class="top-nav" aria-label="主导航">
+      <button type="button" data-panel="index">索引 <span>01</span></button>
+      <button type="button" data-panel="about">关于 <span>02</span></button>
+      <button type="button" data-panel="contact">联系 <span>03</span></button>
+    </nav>
+  </header>
+
+  <main class="hero" id="home">
+    <p class="eyebrow"><span>FIELD NOTE NO. 001</span><i></i> A PERSONAL DIGITAL WORLD</p>
+    <h1>把想法，变成<br><em>可以抵达的地方。</em></h1>
+    <p class="hero-copy">这里不是一份静态简历。它是一张持续生成的地图，记录我如何用代码、空间与叙事，把复杂的东西变成可以观看、探索和理解的体验。</p>
+    <div class="hero-actions">
+      <button class="button-primary" id="explore-button" type="button">开始探索 <span aria-hidden="true">↗</span></button>
+      <button class="button-quiet" id="index-button" type="button">直接浏览内容索引 <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="hero-caption"><span class="caption-rule"></span><span>一张地图，四处信标，以及尚未抵达的地方。</span></div>
+  </main>
+
+  <div class="station-labels" id="station-labels" aria-label="地图信标"></div>
+
+  <aside class="exploration-hud" aria-label="探索进度">
+    <div class="hud-heading"><span>FIELD RECORD</span><span id="found-count">00 / 04</span></div>
+    <div class="progress-track"><span id="progress-fill"></span></div>
+    <p id="progress-copy">记录四处信标，解锁隐藏坐标。</p>
+    <button type="button" class="core-button" id="core-button" hidden>查看隐藏坐标 <span>↗</span></button>
+  </aside>
+
+  <div class="control-hint" id="control-hint">
+    <span class="hint-symbol">⌖</span>
+    <span><b>拖动</b> 旋转视角 <i>/</i> <b>滚轮</b> 缩放 <i>/</i> <b>点击</b> 信标探索</span>
+  </div>
+
+  <div class="world-meta"><span>REAL-TIME TERRAIN</span><span class="meta-separator">/</span><span>WEBGL 2</span><span class="meta-separator">/</span><span id="render-quality">QUALITY · HIGH</span></div>
+  <button type="button" class="quality-button" id="quality-button" aria-label="切换渲染画质">画质 <span>高</span></button>
+
+  <aside class="detail-panel" id="detail-panel" aria-labelledby="panel-title" aria-hidden="true" hidden>
+    <div class="panel-topline"><span id="panel-kicker">FIELD RECORD / 01</span><button type="button" class="panel-close" id="panel-close" aria-label="关闭面板">×</button></div>
+    <div class="panel-content" id="panel-content"></div>
+    <div class="panel-footer"><span>JDR / FIELD ATLAS</span><span>SCROLL TO EXPLORE ↓</span></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer"><span>AN OPEN WORLD FOR IDEAS</span><span>JDR © 2026</span></footer>
+
+  <noscript><div class="noscript-note">此页面的交互地图需要启用 JavaScript。你仍可通过仓库 README 了解项目内容。</div></noscript>
+</body>
+</html>
