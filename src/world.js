@@ -382,7 +382,7 @@ export function createWorld({ canvas, stations, onSelect, onHover }) {
   }, { passive: false });
 
   function onKeyDown(event) {
-    if (event.target && /INPUT|TEXTAREA|BUTTON|A/.test(event.target.tagName)) return;
+    if (event.target && /^(INPUT|TEXTAREA|BUTTON|A|SELECT)$/.test(event.target.tagName)) return;
     const key = event.key.toLowerCase();
     if (key === 'a' || key === 'arrowleft') theta += 0.045;
     if (key === 'd' || key === 'arrowright') theta -= 0.045;
@@ -474,7 +474,8 @@ export function createWorld({ canvas, stations, onSelect, onHover }) {
       data.orbit.rotation.z += delta * 0.11;
       data.base.rotation.z += delta * 0.025;
       data.halo.scale.setScalar(1 + Math.sin(elapsed * 1.7 + data.phase) * 0.05);
-      data.halo.material.opacity *= 0.985;
+      if (hoveredId === data.stationId) data.halo.material.opacity = 0.12;
+      else data.halo.material.opacity *= 0.985;
       data.core.material.emissiveIntensity += (0.9 - data.core.material.emissiveIntensity) * 0.025;
     }
     coreGroup.position.y = terrainHeight(0, 0, reducedMotion ? 0 : elapsed);
