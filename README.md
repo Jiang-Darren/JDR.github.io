@@ -64,6 +64,7 @@ npx serve .
 ```text
 .
 ├── index.html
+├── .nojekyll
 ├── styles.css
 ├── src/
 │   ├── content.js
