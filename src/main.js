@@ -182,6 +182,9 @@ try {
 } catch (error) {
   console.warn('FIELD ATLAS is using its static fallback:', error);
   document.body.classList.add('no-webgl');
+  stationLabels.hidden = true;
+  $('.exploration-hud').hidden = true;
+  $('#quality-button').hidden = true;
   $('#control-hint').textContent = '当前浏览器未启用 WebGL 2；仍可通过索引浏览全部内容。';
   showToast('实时场景暂不可用，已切换为静态展示。');
 }
